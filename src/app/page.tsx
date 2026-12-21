@@ -1,3 +1,4 @@
+import Resume from "@/components/Resume";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
@@ -47,6 +48,7 @@ export default function Home() {
             <button id="copy" className="find" aria-live="polite"><span>Copy</span></button>
           </div>
           <div className="social">
+            <Resume />
             <a href="https://github.com/SparshAg19" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/sparsh-agarwal19" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>

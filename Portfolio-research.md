@@ -1,5 +1,18 @@
 # Portfolio field notes
 
+## Student résumé and color review, 21 December 2026
+
+[Derek Chen](https://www.derekchen.dev/) makes the résumé easy to find in the introduction. [Gokhul](https://www.gokhul.dev/) puts contact and résumé actions together. This version uses both placements and adds a keyboard route through Ctrl K. A search for resume, résumé or CV finds the same PDF. The portrait now introduces Sparsh, with the playable computer in About.
+
+[UC Davis](https://careercenter.ucdavis.edu/resumes-and-materials/portfolios) recommends explaining portfolio samples. Each featured project has a short summary, a visual example, implementation notes and a limitation. The one-page résumé leads with education, then projects and grouped skills, informed by [MIT’s guidance for undergraduates](https://capd.mit.edu/blog/2023/09/01/enhance-your-resume-a-guide-for-first-year-undergraduates/). It omits the unsupported employment history.
+
+I used the W3C guidance on [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) and [controls](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) to check the palette. These are computed sRGB ratios against the page background, not a full accessibility audit. The primary button reverses the accent and page colors.
+
+| Theme | Heading | Body | Accent |
+| --- | --- | --- | --- |
+| Porcelain and cobalt | 16.05:1 | 7.12:1 | 6.85:1 |
+| Midnight and periwinkle | 17.07:1 | 10.39:1 | 10.27:1 |
+
 ## Second review and redesign
 
 I visually inspected [Anuska Singh’s portfolio](https://anuska-singh.vercel.app/) in a browser. An oversized name and portrait establish a personal identity, and an illustrated gallery invites visitors to explore projects. Sparsh’s version uses a playable desktop computer as its central illustration. The two featured projects remain visible without opening a carousel.

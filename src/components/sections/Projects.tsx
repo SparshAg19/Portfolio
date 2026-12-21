@@ -23,8 +23,8 @@ function Illustration({ index }: { index: number }) {
   ) : (
     <button className="plate radar" data-open="work-1" aria-label="Explore Network Vulnerability Scanner">
       <svg viewBox="0 0 480 300" aria-hidden="true">
-        <rect x="96" y="25" width="288" height="250" rx="14" fill="#183b31" />
-        <g stroke="#5d9476" strokeWidth=".8" fill="none">
+        <rect x="96" y="25" width="288" height="250" rx="14" fill="#102443" />
+        <g stroke="#6184ad" strokeWidth=".8" fill="none">
           <circle cx="240" cy="150" r="19" />
           <circle cx="240" cy="150" r="39" />
           <circle cx="240" cy="150" r="59" />
@@ -33,10 +33,10 @@ function Illustration({ index }: { index: number }) {
           <path d="M134 150H346M240 44V256M170 80L310 220M170 220L310 80" />
         </g>
         <g className="scan">
-          <path d="M240 150L240 51A99 99 0 0 1 339 150Z" fill="#cafa75" opacity=".18" />
-          <path d="M240 150H339" stroke="#cafa75" strokeWidth="2" />
+          <path d="M240 150L240 51A99 99 0 0 1 339 150Z" fill="#7ef2eb" opacity=".18" />
+          <path d="M240 150H339" stroke="#7ef2eb" strokeWidth="2" />
         </g>
-        <g fill="#cafa75">
+        <g fill="#7ef2eb">
           <circle cx="284" cy="116" r="5" />
           <circle cx="201" cy="197" r="4" />
           <circle cx="257" cy="212" r="3" />
@@ -62,7 +62,7 @@ export default function Projects() {
       <div className="line">
         <h2>Selected <i>work</i><sup className="count" id="total" aria-live="polite">({String(projects.length).padStart(2, "0")})</sup></h2>
         <div className="filters" role="group" aria-label="Project filter">
-          {["All", "Security", "Applied AI"].map(type => (
+          {["All", "Security", "Applied AI", "Backend"].map(type => (
             <button key={type} aria-pressed={type === "All"} data-filter={type}>{type}</button>
           ))}
         </div>

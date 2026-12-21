@@ -52,6 +52,11 @@ export const controls = String.raw`
     const modal = byId(id);
     document.querySelector('dialog[open]')?.close();
     if (id === 'arcade') reset();
+    const next = modal.querySelector('[data-next]');
+    if (next) {
+      const current = document.querySelector('[data-project=' + JSON.stringify(next.dataset.next) + ']');
+      next.hidden = !current.hidden && document.querySelectorAll('.project:not([hidden])').length === 1;
+    }
     modal.showModal();
     if (id === 'arcade') byId('star').focus();
     modal.scrollTop = 0;

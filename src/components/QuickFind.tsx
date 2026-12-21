@@ -1,3 +1,4 @@
+import Resume from "./Resume";
 import { ArrowDown, ArrowUp, CornerDownLeft, Gamepad2, Search, X } from "lucide-react";
 import { projects } from "./data";
 
@@ -14,6 +15,7 @@ export default function QuickFind() {
           {["Work", "About", "Contact"].map(section => (
             <a href={`#${section.toLowerCase()}`} key={section}>{section}<small>Section</small></a>
           ))}
+          <Resume />
           {projects.map((p, i) => (
             <button key={p.name} data-keywords={p.stack + " " + p.text} data-open={`work-${i}`}>
               {p.name}<small>{p.field}</small>

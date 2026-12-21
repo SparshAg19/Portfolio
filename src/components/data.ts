@@ -24,7 +24,7 @@ export const projects = [
     "field": "Applied AI",
     "stack": "Next.js · Gemini API",
     "text": "A farmer who spots leaf damage has more than one question. What might have caused it, what support is available and where can the crop be sold?",
-    "detail": "Our team brought leaf-photo analysis, government scheme discovery and crop prices into one web app.",
+    "detail": "I led the team and integrated Gemini for leaf-photo analysis. We also brought government schemes and crop prices into the app.",
     "limit": "A photo suggests possible causes. Field conditions and local advice still matter."
   },
   {
@@ -50,5 +50,13 @@ export const projects = [
     "text": "I wanted to compare a résumé with a role description and understand why some documents look similar.",
     "detail": "The system extracts text and uses TF-IDF and cosine similarity to compare vocabulary.",
     "limit": "The score measures text overlap. It cannot judge experience or decide whom to hire."
+  },
+  {
+    "name": "Binance Futures Demo Trading Bot",
+    "field": "Backend",
+    "stack": "Python · Binance API",
+    "text": "I built a Python client to test an order from submission to cancellation in the Binance demo environment.",
+    "detail": "The client reads balances and market data, submits market and limit orders and logs failed requests. I added clock synchronization to keep request timestamps valid.",
+    "limit": "Demo orders use simulated funds. The tests cover API behavior, not trading performance."
   }
 ];

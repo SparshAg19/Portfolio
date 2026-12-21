@@ -1,8 +1,15 @@
+import Computer from "../Computer";
+
 export default function About() {
   return (
     <section className="zone bio" id="about">
-      <h2>About <i>me.</i>
-      </h2>
+      <div>
+        <h2>About <i>me.</i></h2>
+        <button className="art" aria-label="Play Star Catch" data-open="arcade">
+          <Computer />
+          <span className="note">play a round</span>
+        </button>
+      </div>
       <div>
         <p>I started with a question about my home network. Which services were running, and which ones actually needed attention?</p>
         <p>The scanner taught me that a version number only tells part of the story. I ran into a similar problem with ClauseIQ. If a summary sounds convincing, how do you check it? That’s why the app keeps the original text in view.</p>
@@ -13,11 +20,7 @@ export default function About() {
         </details>
         <details>
           <summary>Education &amp; training</summary>
-          <p>B.Tech in Computer Science and Engineering, VIT Vellore. My coursework and training include Cisco networking and security fundamentals, machine learning and hands-on labs on TryHackMe.</p>
-        </details>
-        <details>
-          <summary>How I got here</summary>
-          <p>2024 — Started studying network traffic at home.<br />2025 — Built the scanner and worked with a team on Agro AI.<br />2026 — Exploring prompt injection defenses.</p>
+          <p>B.Tech in Computer Science and Engineering (Cybersecurity), VIT Vellore, 2025–2029. My CGPA is 8.34/10. I’m also working through cybersecurity labs on TryHackMe.</p>
         </details>
       </div>
     </section>

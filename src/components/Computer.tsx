@@ -11,7 +11,7 @@ export default function Computer() {
         <path id="shine" d="M0 -42Q4 -4 32 0Q4 4 0 42Q-4 4 -32 0Q-4 -4 0 -42Z" />
       </defs>
       <ellipse cx="286" cy="391" rx="230" ry="41" fill="url(#dots)" />
-      <circle cx="284" cy="219" r="201" fill="#fc6233" />
+      <circle cx="284" cy="219" r="201" fill="var(--accent)" />
       <circle cx="284" cy="219" r="201" fill="url(#dots)" opacity=".23" />
       <g stroke="var(--fg)" strokeWidth="2.4" fill="var(--bg)">
         <g transform="translate(85 89) rotate(-12)">
