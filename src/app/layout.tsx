@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { controls } from "./controls";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,9 +11,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try {
-          document.documentElement.classList.toggle("dark", localStorage.theme === "dark")
-        } catch {}` }} />
+        <script id="portfolio-controls" dangerouslySetInnerHTML={{ __html: controls }} />
       </head>
       <body>{children}</body>
     </html>
