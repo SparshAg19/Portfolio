@@ -1,3 +1,4 @@
+import { Scout } from "./Guide";
 import { X } from "lucide-react";
 
 export default function Arcade() {
@@ -10,6 +11,7 @@ export default function Arcade() {
         </div>
         <h3 id="game-title">Star Catch</h3>
         <p id="score" aria-live="polite" />
+        <div id="cheer" hidden><Scout/> Scout says “Ten for ten!”</div>
         <div className="field">
           <button id="star" aria-label="Catch star">★</button>
           <button id="replay" className="solid" hidden>Play again ↻</button>

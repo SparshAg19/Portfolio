@@ -1095,9 +1095,9 @@ body:has(.post.sent:not(.delivered)) {overflow-x:clip}
 /* Project drive */
 .visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-#work.driving {--offset:86px;--window:max(320px,calc(100svh - var(--offset) - 12px));height:calc(var(--window) + var(--distance,280svh));padding:0;border:none;overflow-anchor:none;margin-bottom:60px}
+#work.driving {--offset:86px;--window:max(320px,calc(100svh - var(--offset) - 12px));height:calc(var(--window) + var(--distance,380svh));padding:0;border:none;overflow-anchor:none;margin-bottom:60px}
 .route-frame {position:sticky;top:var(--offset);height:var(--window);display:flex;flex-direction:column}
-.work-head {padding:clamp(10px,2.2vh,26px) 0;gap:12px}
+.work-head {flex-wrap:wrap;padding:clamp(10px,2.2vh,26px) 0;gap:12px}
 .work-head h2 {font-size:clamp(30px,3.4vw,58px)}
 .terrains,.terrains button,.exit,.exit-links,.exit-links>* {display:flex;align-items:center}
 .terrains {gap:clamp(13px,2vw,36px)}
@@ -1128,7 +1128,18 @@ body:has(.post.sent:not(.delivered)) {overflow-x:clip}
   .terrains button {font-size:14px;gap:4px}
 }
 @media(max-width:730px){#work.driving {--offset:72px}}
-@media(max-width:400px){.terrains button svg {display:none}}
+@media(max-width:480px){.terrains button svg {display:none}}
+@media(max-width:360px){.terrains button {font-size:12px}}
+.roadworks .motorway {
+  background:#ffbd36;color:#211f1a;text-align:center;
+  box-shadow:0 0 0 3px #ffc341,0 8px 0 3px #292528,0 17px 22px #17141e55;
+}
+.roadworks .exit,.roadworks .exit-links {display:none}
+.roadworks #exit-name {text-wrap:balance;margin:1.5cqh auto 2cqh;max-width:14ch}
+.roadworks .motorway::after {
+  content:"";display:block;height:clamp(6px,1.6cqh,16px);
+  background:repeating-linear-gradient(-55deg,#211f1a 0 14px,transparent 14px 28px);
+}
 @container (width < 725px) and (aspect-ratio < 1.39) {
   .signpost {width:90%;right:5%;top:9%}
   .signpost:before,.signpost:after {height:calc(68cqh - 90%)}
@@ -1189,3 +1200,42 @@ body:has(.post.sent:not(.delivered)) {overflow-x:clip}
  .dashboard button {width:26px}
  #chat {height:min(490px,calc(100dvh - 80px))}
 }
+
+/* Mumbai sky and Scout */
+:root[data-phase="dawn"] {--bg:#fff3e3;--tint:#f6e4d3}
+:root[data-phase="dusk"] {--bg:#281e29;--tint:#43303c;--rule:#64515b}
+:root[data-phase="night"] {--bg:#131620;--tint:#292e3d;--rule:#41465a}
+.sky-picker {position:relative}
+#theme[aria-expanded="true"] {background:var(--tint);color:var(--accent)}
+#sky-mode {
+  position:absolute;right:0;top:calc(100% + 10px);z-index:5;
+  width:min(196px,88vw);padding:6px;border:1px solid var(--rule);border-radius:17px;
+  background:color-mix(in srgb,var(--bg) 95%,transparent);
+  backdrop-filter:blur(20px);box-shadow:0 12px 36px #0002,0 2px 6px #0001;
+  transform-origin:top right;
+}
+#sky-mode button {
+  display:grid;grid-template-columns:18px 1fr 16px;gap:11px;
+  width:100%;height:auto;min-height:43px;padding:9px 12px;
+  font-size:14px;font-weight:550;text-align:left;line-height:1.3;border-radius:11px;
+}
+#sky-mode small {display:block;color:var(--sub);font-size:12px;font-weight:400;margin-top:2px}
+#sky-mode button svg:last-child {visibility:hidden}
+#sky-mode button[aria-pressed="true"] {color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent)}
+#sky-mode button[aria-pressed="true"] svg:last-child {visibility:visible}
+#sky-mode button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+@media (prefers-reduced-motion:no-preference) {
+  #sky-mode:not([hidden]) {animation:sky-open .16s ease-out}
+}
+@keyframes sky-open {from {opacity:0;transform:translateY(-5px) scale(.97)}}
+.scout :is(.nap,.shades,.scarf),.asleep .gaze {display:none}
+.asleep .nap,[data-zone="0"] .guide:not(.asleep) .shades,[data-zone="2"] .guide .scarf {display:block}
+#cheer:not([hidden]) {display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:600}
+@media (prefers-reduced-motion:no-preference) {
+  .guide .gaze {transform:translate(var(--look-x,0px),var(--look-y,0px))}
+  .asleep .scout {animation:doze 3s ease-in-out infinite}
+  #cheer .scout {animation:hop .45s ease-in-out 3}
+  body {transition:background-color .6s,color .4s}
+}
+@keyframes doze {50% {transform:translateY(2px) rotate(7deg)}}
+@keyframes hop {50% {transform:translateY(-6px) rotate(-12deg)}}

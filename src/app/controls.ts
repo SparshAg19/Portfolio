@@ -7,15 +7,77 @@ import { player } from "./player";
 export const controls = String.raw`
 (() => {
   const root = document.documentElement;
+  let mode = 'auto';
   try {
-    root.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') mode = saved;
   } catch {}
+  const clock = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', hour:'2-digit', hourCycle:'h23'});
+  function atmosphere() {
+    const hour = Number(clock.format(new Date()));
+    const phase = mode !== 'auto' ? mode :
+      hour < 6 ? 'night' : hour < 9 ? 'dawn' : hour < 17 ? 'day' : hour < 19 ? 'dusk' : 'night';
+    if (root.dataset.phase === phase) return;
+    root.dataset.phase = phase;
+    root.classList.toggle('dark', ['dusk','night','dark'].includes(phase));
+    window.dispatchEvent(new Event('resize'));
+  }
+  atmosphere();
+  setInterval(atmosphere,60000);
+  document.addEventListener('visibilitychange',atmosphere);
+  function bindSkyPicker(signal) {
+    const trigger = byId('theme');
+    const picker = trigger.closest('.sky-picker');
+    const panel = byId('sky-mode');
+    const options = [...panel.querySelectorAll('[data-sky]')];
+    function sync() {
+      options.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.sky === mode)));
+    }
+    function setOpen(open, restore = false) {
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) options.find(option => option.dataset.sky === mode).focus({preventScroll:true});
+      else if (restore) trigger.focus({preventScroll:true});
+    }
+    sync();
+    trigger.addEventListener('click', () => setOpen(panel.hidden), {signal});
+    panel.addEventListener('click', event => {
+      const option = event.target.closest('[data-sky]');
+      if (!option) return;
+      mode = option.dataset.sky;
+      try { localStorage.setItem('theme',mode); } catch {}
+      sync();
+      setOpen(false,true);
+      atmosphere();
+    }, {signal});
+    function dismiss(event) {
+      if (!panel.hidden && !picker.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismiss, {signal});
+    document.addEventListener('focusin', dismiss, {signal});
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false,true);
+      } else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+        event.preventDefault();
+        if (panel.hidden) return setOpen(true);
+        const i = options.indexOf(document.activeElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length-1 :
+          (i + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+        options[next].focus({preventScroll:true});
+      }
+    }, {signal});
+  }
 
   const byId = id => document.getElementById(id);
   ${highway}
   ${guide}
   function bindNavigation(header, signal) {
     if (!header) return;
+    bindSkyPicker(signal);
+    bindScout(signal);
     const links = [...header.querySelectorAll('nav a')];
     const sections = links.map(link => byId(link.hash.slice(1)));
     const progress = header.querySelector('.progress');
@@ -37,6 +99,12 @@ export const controls = String.raw`
       header.querySelector("nav").style.setProperty("--position", String(index));
       progress.style.transform = 'scaleX(' + fraction + ')';
       drive?.();
+      const stop = links[index].hash === '#work' ? document.querySelector('[data-stop][aria-pressed="true"]') : null;
+      const zone = stop && !stop.hasAttribute('data-works') ? stop.dataset.stop : '';
+      if (root.dataset.zone !== zone) {
+        root.dataset.zone = zone;
+        byId('project-hint').textContent = zone ? 'About ' + byId('title-'+zone).textContent : 'Projects';
+      }
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -91,6 +159,7 @@ export const controls = String.raw`
   let start = 0;
   function reset() {
     score = 0;
+    byId('cheer').hidden = true;
     byId('score').textContent = 'Catch 10 stars. The first one starts the clock.';
     const star = byId('star');
     star.style.left = star.style.top = '50%';
@@ -177,11 +246,7 @@ export const controls = String.raw`
     }
     if (button.dataset.open) show(button.dataset.open);
 
-    if (button.id === 'theme') {
-      const dark = root.classList.toggle('dark');
-      window.dispatchEvent(new Event('resize'));
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
-    }
+
     if (button.hasAttribute('data-close')) button.closest('dialog').close();
     if (button.id === 'replay') {
       reset();
@@ -192,6 +257,7 @@ export const controls = String.raw`
       score++;
       const seconds = ((performance.now() - start) / 1000).toFixed(2);
       if (score === 10) {
+        byId('cheer').hidden = false;
         byId('score').textContent = 'All 10 stars caught in ' + seconds + ' seconds!';
         button.hidden = true;
         byId('replay').hidden = false;

@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Sparsh Agarwal — Cybersecurity & AI",
-  description: "Computer science student at VIT Vellore. Selected projects in network security, machine learning and web development.",
+  description: "Computer science student at VIT. Selected projects in network security, machine learning and web development.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

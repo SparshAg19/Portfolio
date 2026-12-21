@@ -24,7 +24,7 @@ export default function Contact() {
           <label htmlFor="message">Message</label>
           <textarea id="message" name="message" rows={4} required maxLength={2000} placeholder="Hey Sparsh, …"/>
           <div className="line">
-            <span className="tiny">To Sparsh · Vellore</span>
+            <span className="tiny">To Sparsh · Mumbai</span>
             <button type="submit">Send message <Send size={16}/></button>
           </div>
         </form>

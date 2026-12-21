@@ -1,5 +1,5 @@
 import Stack from "../Stack";
-import { ArrowLeft, ArrowRight, X, CodeXml, ArrowUpRight, Mountain, Waves, Snowflake, Wheat } from "lucide-react";
+import { ArrowLeft, ArrowRight, X, CodeXml, ArrowUpRight, Construction, Mountain, Waves, Snowflake, Wheat } from "lucide-react";
 import { projects } from "../data";
 
 function Source({ url }: { url?: string }) {
@@ -7,8 +7,8 @@ function Source({ url }: { url?: string }) {
 }
 
 
-const terrains = ["Desert","Plains","Snow","Beach"];
-const icons = [Mountain, Wheat, Snowflake, Waves];
+const terrains = ["Desert","Plains","Snow","Beach","Works"];
+const icons = [Mountain, Wheat, Snowflake, Waves, Construction];
 
 export default function Projects() {
   return (
@@ -19,7 +19,7 @@ export default function Projects() {
           <div className="terrains" role="group" aria-label="Drive to terrain">
             {terrains.map((name,i)=>{
               const Icon=icons[i];
-              return <button key={name} data-stop={i} aria-pressed={i===0}><Icon size={17}/>{name}</button>;
+              return <button key={name} data-stop={i} data-works={i === projects.length ? "" : undefined} aria-pressed={i===0}><Icon size={17}/>{name}</button>;
             })}
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function Projects() {
           </div>
           <div className="dashboard">
             <button id="prev-sign" aria-label="Previous billboard" disabled><ArrowLeft size={20}/></button>
-            <span id="mileage">01 / 04</span><span className="hint">Scroll to drive</span>
+            <span id="mileage">01 / {String(terrains.length).padStart(2,"0")}</span><span className="hint">Scroll to drive</span>
             <button id="next-sign" aria-label="Next billboard"><ArrowRight size={20}/></button>
           </div>
         </div>

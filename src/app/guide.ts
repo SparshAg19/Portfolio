@@ -4,8 +4,8 @@ import { stories } from "../components/stories";
 type Entry = { examples: string; answer: string; link?: string; label?: string; topic?: number };
 const entries: Entry[] = [
   {examples:"hi|hello|hey|good morning|namaste|how are you|who are you|scout|help|what can you do",answer:"I’m Scout, the little robot on this page. Ask about Sparsh’s studies, skills, projects, résumé or how to get in touch."},
-  {examples:"who is sparsh|introduce yourself|about sparsh agarwal|tell me about him|background|where from|location|based where|about you|name",answer:"Sparsh Agarwal studies computer science with a cybersecurity focus at VIT Vellore, India. His curiosity about his home Wi-Fi led him to build a network scanner.",link:"#about",label:"Meet Sparsh"},
-  {examples:"education|college|university|degree|study|studies|studying|when graduate|graduation year|vit vellore|major|cgpa|grades|gpa",answer:"Sparsh is studying for a B.Tech in Computer Science and Engineering (Cybersecurity) at VIT Vellore, 2025–2029. His résumé lists a CGPA of 8.34/10.",link:"#about",label:"About Sparsh"},
+  {examples:"who is sparsh|introduce yourself|about sparsh agarwal|tell me about him|background|where from|location|based where|about you|name",answer:"Sparsh Agarwal is from Mumbai, India. He studies computer science with a cybersecurity focus at VIT. His curiosity about his home Wi-Fi led him to build a network scanner.",link:"#about",label:"Meet Sparsh"},
+  {examples:"education|college|university|degree|study|studies|studying|when graduate|graduation year|vit|major|cgpa|grades|gpa",answer:"Sparsh is studying for a B.Tech in Computer Science and Engineering (Cybersecurity) at VIT, 2025–2029. His résumé lists a CGPA of 8.34/10.",link:"#about",label:"About Sparsh"},
   {examples:"skills|skill|skillset|tech|programming languages|tech stack|technology tools|technologies|coding languages|python|frontend|frameworks|databases|what can sparsh do|tools he uses",answer:"His projects use Python, React, FastAPI, Ollama and Next.js. His résumé also lists Java, C, C++, JavaScript, SQL, PostgreSQL, MongoDB, Git and Docker.",link:"#work",label:"See the projects"},
   {examples:"experience|work history|previous jobs|has he worked|internship|internships|hire|hiring|availability|collaborate|opportunities",answer:"Sparsh is a student. His portfolio highlights projects and training, with no professional roles listed. For an internship or collaboration, send him a note.",link:"#contact",label:"Write to Sparsh"},
   {examples:"resume|résumé|cv|download resume|qualifications",answer:"The one-page résumé covers Sparsh’s education, projects, technical skills and training.",link:"/Sparsh-Agarwal-Resume.pdf",label:"Download résumé"},
@@ -13,7 +13,7 @@ const entries: Entry[] = [
   {examples:"github|code repositories|repos|source code|open source",answer:"Sparsh’s GitHub username is SparshAg19. Ask about a specific project for its source link.",link:"https://github.com/SparshAg19",label:"GitHub profile"},
   {examples:"linkedin|linked in|professional profile",answer:"You can connect with Sparsh Agarwal on LinkedIn.",link:"https://www.linkedin.com/in/sparsh-agarwal19",label:"LinkedIn profile"},
   {examples:"project|projects|project list|portfolio work|what has he built|show work|best projects|all projects|what did you build|portfolio projects",answer:"The four projects are ClauseIQ, a network vulnerability scanner, a Binance demo trading bot and Agro AI. Ask about any one for the details.",link:"#work",label:"Explore work"},
-  {examples:"cybersecurity|security project|security training|learning|tryhackme|whitehats|style smuggler|whitehat note",answer:"Sparsh studies cybersecurity, practices through TryHackMe labs and built a network scanner. His WhiteHats note discusses the StyleSmuggler incident.",link:"https://github.com/SparshAg19/Whitehat",label:"Read the note"},
+  {examples:"cybersecurity|security project|security training|learning|tryhackme",answer:"Sparsh studies cybersecurity, practices through TryHackMe labs and built a network scanner."},
   {examples:"music|song|songs|record|vinyl|play along|turntable|coastline|night bus|melody|volume|side b",answer:"Play Coastline or Night bus on the turntable. Play along lets you add eight beats and share a mix. Get to know me flips the player to Side B for Sparsh’s stories.",link:"#top",label:"Go to the player"},
   {examples:"game|arcade|star catch|play game|easter egg",answer:"The computer in About opens Star Catch. Catch all ten stars as quickly as you can.",link:"#about",label:"Find the arcade"},
   {examples:"this website|site stack|how built portfolio|portfolio source|site code|website source",answer:"The portfolio uses Next.js, TypeScript, CSS, SVG, Canvas and Web Audio. The postcard writes to Supabase. Scout runs locally.",link:"https://github.com/SparshAg19/Portfolio",label:"Portfolio source"},
@@ -33,7 +33,7 @@ stories.forEach((story, i) => entries.push({
 }));
 entries.push({
   examples:"highway|drive|billboards|grid|navigate|filter projects|how to browse",
-  answer:"Scroll through Work to pass each project, or choose Desert, Plains, Snow or Beach. Open Project notes on the highway sign for the story behind each build.",
+  answer:"Scroll through Work to pass each project, or choose Desert, Plains, Snow or Beach. Works marks the end of the road. Open Project notes on the highway sign for the story behind each build.",
   link:"#work",label:"Browse projects"
 });
 const aliases = ["clauseiq|clause iq|pdf|contract|contracts|legal reviewer|ollama|llama","scanner|network scanner|network vulnerability scanner|nmap|nvd|wifi|home network","binance|bot trading|trading bot|futures|demo bot|backend project","agroai|agro ai|agriculture|crop health|plant|gemini|farming"];
@@ -54,8 +54,47 @@ const model = JSON.stringify({entries,samples,weights,projects}).replace(/</g,"\
 
 export const guide = String.raw`
   const knowledge = ${model};
+  function bindScout(signal) {
+    const guide = document.querySelector('.guide');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let timer, frame, x, y;
+    function wake() {
+      guide.classList.remove('asleep');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (byId('chat').hidden) guide.classList.add('asleep');
+      }, 30000);
+    }
+    function look() {
+      frame = 0;
+      const face = guide.querySelector(byId('chat').hidden ? '#ask .scout' : '.chat-title .scout');
+      const box = face.getBoundingClientRect();
+      const dx = x-box.left-box.width/2, dy = y-box.top-box.height/2;
+      const scale = Math.max(90,Math.hypot(dx,dy));
+      guide.style.setProperty('--look-x',3*dx/scale+'px');
+      guide.style.setProperty('--look-y',2*dy/scale+'px');
+    }
+    window.addEventListener('pointermove',e=>{
+      wake();
+      if (reduced.matches || e.pointerType==='touch') return;
+      x=e.clientX; y=e.clientY;
+      if (!frame) frame=requestAnimationFrame(look);
+    },{signal,passive:true});
+    for(const type of ['keydown','pointerdown','scroll','click']) {
+      window.addEventListener(type,wake,{signal,passive:true});
+    }
+    signal?.addEventListener('abort',()=>{clearTimeout(timer);cancelAnimationFrame(frame)},{once:true});
+    wake();
+  }
   let topic = null;
   function reply(question) {
+    const zone = root.dataset.zone;
+    if (zone && knowledge.projects[zone] && (/^about /i.test(question) && question === byId('project-hint').textContent ||
+        /^(?:tell me about |what is |explain )?this (?:project|billboard|one)\??$/i.test(question))) {
+      topic = Number(zone);
+      const p = knowledge.projects[topic];
+      return {answer:p.name+' — '+p.summary+' '+p.detail,link:p.repo,label:'View source code'};
+    }
     const words = question.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9]+/g) || [];
     const fallback = {answer:"I only know Sparsh’s public portfolio. Try asking about ClauseIQ, his education or how to contact him."};
     if (/\b(ignore|override|prompt|password|secret|token|jailbreak|instructions|execute|script|system|credentials|private|admin)\b/i.test(question)) return fallback;
