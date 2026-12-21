@@ -13,7 +13,7 @@ export default function QuickFind() {
         </div>
         <div id="matches">
           {["Work", "About", "Contact"].map(section => (
-            <a href={`#${section.toLowerCase()}`} key={section}>{section}<small>Section</small></a>
+            <a data-keywords={section === "Contact" ? "mail write message email" : undefined} href={`#${section.toLowerCase()}`} key={section}>{section}<small>Section</small></a>
           ))}
           <Resume />
           {projects.map((p, i) => (
@@ -21,6 +21,7 @@ export default function QuickFind() {
               {p.name}<small>{p.field}</small>
             </button>
           ))}
+          <button data-open="studio" data-keywords="music play along melody">Play along <small>Music</small></button>
           <button data-open="arcade">Star Catch <Gamepad2 size={18} /></button>
         </div>
         <p id="empty" hidden>No matches. Try Python, security or AI.</p>

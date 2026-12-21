@@ -1,3 +1,7 @@
+import { highway } from "./highway";
+import { guide } from "./guide";
+import { mix } from "./mix";
+import { delivery } from "./delivery";
 import { player } from "./player";
 // Bind once at document start, so even the first click works before hydration.
 export const controls = String.raw`
@@ -8,17 +12,21 @@ export const controls = String.raw`
   } catch {}
 
   const byId = id => document.getElementById(id);
+  ${highway}
+  ${guide}
   function bindNavigation(header, signal) {
     if (!header) return;
     const links = [...header.querySelectorAll('nav a')];
     const sections = links.map(link => byId(link.hash.slice(1)));
     const progress = header.querySelector('.progress');
+    let drive;
     let current, frame;
     function update() {
       frame = 0;
+
       const end = Math.max(1, root.scrollHeight - innerHeight);
       const fraction = Math.max(0, Math.min(1, scrollY / end));
-      const line = header.offsetHeight + innerHeight * .18;
+      const line = header.offsetHeight + (innerHeight - header.offsetHeight) * .36;
       const index = fraction >= .999 ? sections.length - 1 :
         Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
       if (links[index] !== current) {
@@ -26,7 +34,9 @@ export const controls = String.raw`
         current = links[index];
         current.setAttribute('aria-current', 'location');
       }
+      header.querySelector("nav").style.setProperty("--position", String(index));
       progress.style.transform = 'scaleX(' + fraction + ')';
+      drive?.();
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -42,12 +52,26 @@ export const controls = String.raw`
       progress.style.removeProperty('transform');
     }, {once:true});
     update();
+    drive = bindDrive(signal);
+    loadMix();
   }
   // The standalone export has no React runtime. In Next, wait for the header's effect.
   if (document.currentScript.hasAttribute('data-standalone')) {
     document.addEventListener('DOMContentLoaded', () => bindNavigation(document.querySelector('header')), {once:true});
   } else {
-    document.addEventListener('portfolio:navigation', event => bindNavigation(event.target, event.detail));
+    let mounted=false;
+    const fallback=new AbortController();
+    document.addEventListener('portfolio:navigation', event => {
+      mounted=true;
+      fallback.abort();
+      bindNavigation(event.target, event.detail);
+    });
+    // Keep the inline controls usable if the framework chunks cannot load.
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if(!mounted)bindNavigation(document.querySelector('header'),fallback.signal);
+      },1200);
+    },{once:true});
   }
   const localTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
@@ -62,6 +86,7 @@ export const controls = String.raw`
   setInterval(updateClock, 15000);
 
   ${player}
+  ${mix}
   let score = 0;
   let start = 0;
   function reset() {
@@ -95,11 +120,7 @@ export const controls = String.raw`
     const modal = byId(id);
     document.querySelector('dialog[open]')?.close();
     if (id === 'arcade') reset();
-    const next = modal.querySelector('[data-next]');
-    if (next) {
-      const current = document.querySelector('[data-project=' + JSON.stringify(next.dataset.next) + ']');
-      next.hidden = !current.hidden && document.querySelectorAll('.project:not([hidden])').length === 1;
-    }
+    if (id === 'studio') refreshMix();
     modal.showModal();
     if (id === 'arcade') byId('star').focus();
     modal.scrollTop = 0;
@@ -113,10 +134,13 @@ export const controls = String.raw`
     if (event.target.id === 'query') search();
   });
   document.addEventListener('keydown', event => {
+    if (event.defaultPrevented) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       if (byId('finder').open) byId('finder').close();
       else show('finder');
+    } else if (event.key === 'Escape' && !document.querySelector('dialog[open]') && document.querySelector('.flipped')) {
+      flipDeck();
     } else if (event.target.id === 'query') {
       const items = matches();
       if (!items.length) return;
@@ -132,57 +156,30 @@ export const controls = String.raw`
       }
     }
   });
-  let copyTimeout;
-  async function copyEmail() {
-    const email = document.querySelector('.email');
-    const label = byId('copy').querySelector('span');
-    try {
-      await navigator.clipboard.writeText(email.textContent.trim());
-      label.textContent = 'Copied!';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(email.firstChild);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      label.textContent = 'Selected';
-    }
-    clearTimeout(copyTimeout);
-    copyTimeout = setTimeout(() => label.textContent = 'Copy', 2300);
-  }
+  ${delivery}
   document.addEventListener('click', event => {
     const target = event.target;
     if (target.closest('#matches a')) byId('finder').close();
     if (target instanceof HTMLDialogElement) target.close();
     const button = target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-flip')) flipDeck();
+    if (button.hasAttribute('data-story')) selectStory(button);
     if (button.hasAttribute('data-play')) transport(!audio);
     if (button.id === 'skip') {
       track = (track+1) % tracks.length;
       transport(Boolean(audio));
     }
-    if (button.id === 'copy') copyEmail();
-    if (button.dataset.filter) {
-      for (const option of document.querySelectorAll('[data-filter]')) {
-        option.setAttribute('aria-pressed', String(option === button));
-      }
-      for (const card of document.querySelectorAll('.project')) {
-        card.hidden = button.dataset.filter !== 'All' && button.dataset.filter !== card.dataset.field;
-      }
 
-      const count = document.querySelectorAll('.project:not([hidden])').length;
-      byId('total').textContent = '(' + String(count).padStart(2, '0') + ')';
-    }
     if (button.hasAttribute('data-next')) {
-      const all = [...document.querySelectorAll('.project')];
-      const current = all[Number(button.dataset.next)];
-      const cards = current.hidden ? all : all.filter(item => !item.hidden);
-      show('work-' + cards[(cards.indexOf(current)+1)%cards.length].dataset.project);
+      const count=byId('work').querySelectorAll('dialog').length;
+      show('work-'+((Number(button.dataset.next)+1)%count));
     }
     if (button.dataset.open) show(button.dataset.open);
 
     if (button.id === 'theme') {
       const dark = root.classList.toggle('dark');
+      window.dispatchEvent(new Event('resize'));
       try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
     }
     if (button.hasAttribute('data-close')) button.closest('dialog').close();

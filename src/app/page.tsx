@@ -1,4 +1,7 @@
-import Resume from "@/components/Resume";
+import Guide from "@/components/Guide";
+import Studio from "@/components/Studio";
+import { House, FolderOpen, UserRound, Mail } from "lucide-react";
+import Contact from "@/components/sections/Contact";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
@@ -21,10 +24,10 @@ export default function Home() {
             <span>Sparsh Agarwal</span>
           </a>
           <nav aria-label="Main">
-            <a href="#top">Home</a>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#top" aria-label="Home"><House/><span>Home</span></a>
+            <a href="#work" aria-label="Work"><FolderOpen/><span>Work</span></a>
+            <a href="#about" aria-label="About"><UserRound/><span>About</span></a>
+            <a href="#contact" aria-label="Contact"><Mail/><span>Contact</span></a>
           </nav>
           <div className="controls">
             <button data-play className="sound" aria-label="Play music" title="Music">
@@ -49,25 +52,13 @@ export default function Home() {
         <Hero />
         <Projects />
         <About />
-        <section className="zone contact" id="contact">
-          <h2>Get in <i>touch<span className="accent">.</span>
-          </i>
-          </h2>
-          <p>For internship opportunities, research or questions about a project, email me.</p>
-          <div className="mail">
-            <a className="textlink email" id="email" href="mailto:sparsh.agarwal2025@vitstudent.ac.in">sparsh.agarwal2025@vitstudent.ac.in</a>
-            <button id="copy" className="find" aria-live="polite"><span>Copy</span></button>
-          </div>
-          <div className="social">
-            <Resume />
-            <a href="https://github.com/SparshAg19" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/sparsh-agarwal19" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
-        </section>
+        <Contact />
 
       </main>
       <footer><span>© {new Date().getFullYear()} Sparsh Agarwal</span><a href="https://github.com/SparshAg19/Portfolio" target="_blank" rel="noopener">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
+      <Guide />
       <Arcade />
+      <Studio />
       <QuickFind />
     </>
   );
