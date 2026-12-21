@@ -13,7 +13,11 @@ export default function About() {
       <div>
         <p>I started with a question about my home network. Which services were running, and which ones actually needed attention?</p>
         <p>The scanner taught me that a version number only tells part of the story. I ran into a similar problem with ClauseIQ. If a summary sounds convincing, how do you check it? That’s why the app keeps the original text in view.</p>
-        <p>At VIT Vellore, I’m studying computer science with a focus on cybersecurity. Lately I’ve been looking at how AI systems distinguish instructions from the documents they read.</p>
+        <p>I also wrote a short note on StyleSmuggler, a security incident involving online stores, for WhiteHats.</p>
+        <div className="links reading">
+          <a href="https://github.com/SparshAg19/Whitehat" target="_blank" rel="noopener">Read the note ↗</a>
+          <a href="https://github.com/SparshAg19/SparshAg19" target="_blank" rel="noopener">Profile README ↗</a>
+        </div>
         <details>
           <summary>Tools I use</summary>
           <p>Python and Nmap for network reports, React and FastAPI for web apps, and Ollama for running models locally. I also work with TypeScript, C, Wireshark and scikit-learn.</p>

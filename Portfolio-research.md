@@ -1,5 +1,26 @@
 # Portfolio field notes
 
+## Header and typography review, 21 December 2026
+
+[Brittany Chiang](https://brittanychiang.com/) introduces her role and links early. [Josh Comeau](https://www.joshwcomeau.com/) groups his writing and resources under a short menu. [Lee Robinson](https://leerob.com/) offers a choice of bio lengths. [Rauno Freiberg](https://rauno.me/) gives projects and field notes direct links.
+
+The portfolio keeps the brief introduction and expandable biography. The sticky header highlights the current section and includes a music switch so visitors can stop the record from anywhere. At phone widths, the SA mark doubles as the home link. Geist and Geist Mono are bundled locally for both web and offline use. The faint rings behind the deck repeat the record grooves without introducing another photograph.
+
+## Record player design and repository review, 21 December 2026
+
+The current version uses a portrait on a record label, a drawn tonearm and two original synth loops. The four project illustrations use repeated vector shapes derived from sheets of paper, a radar sweep, a waveform and a leaf. Earlier palette and layout notes below describe previous iterations.
+
+| Public repository | Material checked | Placement |
+| --- | --- | --- |
+| [ClauseIQ](https://github.com/SparshAg19/ClauseIQ) | README, backend review prompt and React PDF viewer | Applied AI |
+| [Network scanner](https://github.com/SparshAg19/Network-vulnurability-scanner) | README and HTML report template | Security |
+| [Binance](https://github.com/SparshAg19/Binance) | README and Python demo client | Backend |
+| [Portfolio](https://github.com/SparshAg19/Portfolio) | Repository tree and local Next.js source | Footer |
+| [Whitehat](https://github.com/SparshAg19/Whitehat) | Incident note | About |
+| [SparshAg19](https://github.com/SparshAg19/SparshAg19) | Profile README | About |
+
+The review covered public project pages and selected files. Only the portfolio was built and run. LeetCode was excluded. Agro AI is retained as an archive entry without a link.
+
 ## Student résumé and color review, 21 December 2026
 
 [Derek Chen](https://www.derekchen.dev/) makes the résumé easy to find in the introduction. [Gokhul](https://www.gokhul.dev/) puts contact and résumé actions together. This version uses both placements and adds a keyboard route through Ctrl K. A search for resume, résumé or CV finds the same PDF. The portrait now introduces Sparsh, with the playable computer in About.

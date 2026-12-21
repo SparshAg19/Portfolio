@@ -1,3 +1,4 @@
+import { player } from "./player";
 // Bind once at document start, so even the first click works before hydration.
 export const controls = String.raw`
 (() => {
@@ -7,6 +8,47 @@ export const controls = String.raw`
   } catch {}
 
   const byId = id => document.getElementById(id);
+  function bindNavigation(header, signal) {
+    if (!header) return;
+    const links = [...header.querySelectorAll('nav a')];
+    const sections = links.map(link => byId(link.hash.slice(1)));
+    const progress = header.querySelector('.progress');
+    let current, frame;
+    function update() {
+      frame = 0;
+      const end = Math.max(1, root.scrollHeight - innerHeight);
+      const fraction = Math.max(0, Math.min(1, scrollY / end));
+      const line = header.offsetHeight + innerHeight * .18;
+      const index = fraction >= .999 ? sections.length - 1 :
+        Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
+      if (links[index] !== current) {
+        current?.removeAttribute('aria-current');
+        current = links[index];
+        current.setAttribute('aria-current', 'location');
+      }
+      progress.style.transform = 'scaleX(' + fraction + ')';
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener('scroll', schedule, {passive:true, signal});
+    window.addEventListener('resize', schedule, {signal});
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    signal?.addEventListener('abort', () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      current?.removeAttribute('aria-current');
+      progress.style.removeProperty('transform');
+    }, {once:true});
+    update();
+  }
+  // The standalone export has no React runtime. In Next, wait for the header's effect.
+  if (document.currentScript.hasAttribute('data-standalone')) {
+    document.addEventListener('DOMContentLoaded', () => bindNavigation(document.querySelector('header')), {once:true});
+  } else {
+    document.addEventListener('portfolio:navigation', event => bindNavigation(event.target, event.detail));
+  }
   const localTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
   });
@@ -19,6 +61,7 @@ export const controls = String.raw`
   } else updateClock();
   setInterval(updateClock, 15000);
 
+  ${player}
   let score = 0;
   let start = 0;
   function reset() {
@@ -113,6 +156,11 @@ export const controls = String.raw`
     if (target instanceof HTMLDialogElement) target.close();
     const button = target.closest('button');
     if (!button) return;
+    if (button.hasAttribute('data-play')) transport(!audio);
+    if (button.id === 'skip') {
+      track = (track+1) % tracks.length;
+      transport(Boolean(audio));
+    }
     if (button.id === 'copy') copyEmail();
     if (button.dataset.filter) {
       for (const option of document.querySelectorAll('[data-filter]')) {
